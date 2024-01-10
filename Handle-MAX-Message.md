@@ -8,6 +8,9 @@ namespace Omnilatent.AdsMediation.MAXWrapper
 {
     public class HandleMAXMessage
     {
+        private const string ad_unit_id = "ad_unit_id";
+        private const string precision_type = "precision_type";
+        
         [RuntimeInitializeOnLoadMethod]
         // Start is called before the first frame update
         static void Initialize()
@@ -51,9 +54,16 @@ namespace Omnilatent.AdsMediation.MAXWrapper
             }
             else
             {
-#if ADJUST_UNITY
+                #if ADJUST_UNITY
                 AdjustUnity.AdjustWrapper.TrackRevenueMAX(adInfo.Revenue, "USD", adInfo.NetworkName, adInfo.AdUnitIdentifier, adInfo.Placement);
-#endif
+                #endif
+                #if OMNILATENT_APPSFLYER_WRAPPER
+                AppsFlyerWrapperNS.AppsFlyerWrapper.TrackRevenueMAX(adInfo.Revenue, "USD", additionalData: new Dictionary<string, string>()
+                {
+                    { ad_unit_id, adPlacement.ToString() },
+                    { precision_type, adInfo.RevenuePrecision.ToString() }
+                });
+                #endif
             }
         }
 
