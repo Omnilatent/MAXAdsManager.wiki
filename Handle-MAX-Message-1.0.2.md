@@ -1,3 +1,6 @@
+## Dependencies
+Để track thời gian load quảng cáo thì cần thêm những class sau: https://gitlab.volio.vn/-/snippets/12
+
 ## HandleMAXMessage:
 ```
 using System;
