@@ -1,5 +1,5 @@
 ## Dependencies
-Để track thời gian load quảng cáo thì cần thêm những class `AdTrackingEvent` ở đây: https://gitlab.volio.vn/-/snippets/12.
+Để track thời gian load quảng cáo thì cần thêm class `AdTrackingEvent` ở đây: https://gitlab.volio.vn/-/snippets/12.
 
 Nếu không track thời gian load quảng cáo thì không cần thêm class MAXTrackingEvent, bỏ những dòng liên quan đến class đó đi.
 
