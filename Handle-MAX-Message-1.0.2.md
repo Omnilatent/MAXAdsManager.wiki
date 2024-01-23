@@ -17,14 +17,14 @@ namespace Omnilatent.AdsMediation.MAXWrapper
     {
         private const string ad_unit_id = "ad_unit_id";
         private const string precision_type = "precision_type";
-        private static MAXTrackingEvent _trackingEventUtil;
+        private static TrackingEventUtils _trackingEventUtil;
         private const string ad_impression = "ad_impression";
 
         [RuntimeInitializeOnLoadMethod]
         // Start is called before the first frame update
         static void Initialize()
         {
-            _trackingEventUtil = new MAXTrackingEvent();
+            _trackingEventUtil = new TrackingEventUtils();
             MAXAdsWrapper.onInterAdLoadFailedEvent += OnInterAdLoadFailedEvent;
             MAXAdsWrapper.onInterAdDisplayFailedEvent += OnInterAdDisplayFailedEvent;
             MAXAdsWrapper.onInterAdDisplayedEvent += OnInterAdDisplayedEvent;
